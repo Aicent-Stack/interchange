@@ -34,7 +34,7 @@ The REJECT results below are intended fail-closed outcomes, but they demonstrate
 ```
 records                 : 22
 subject URI match       : 22 / 22
-integrity PASS          : 22 / 22  (script label: HMAC pass; check_freshness=False)
+integrity PASS          : 22 / 22  (script label: Attestation integrity PASS (no freshness); check_freshness=False)
 replay-window REJECT    : 22 / 22  (check_freshness=True)
 sample reason           : timestamp skew too large (4903337s > 120s) - replay?
 ```
