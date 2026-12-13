@@ -13,6 +13,7 @@
 | 2026-12-01 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independent self-test runs (83/83, 35/35, package self-tests only); `immortal` limited to expiry; anchor evidence as separate optional evidence; lookup hint vs inclusion proof; key↔operator binding; acceptance case proposed |
 | 2026-12-10 | Aicent-com | v0.2 published: pinned-review PIN-SPEC reference, fixed payload fixture, acceptance cases; [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) closed as completed |
 | 2026-12-12 | Aicent-com | [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2): wording clarification prompted by roy-tong; separated JSON attestation replay window, AE-128 frame lease, and consumer-layer verdict lease; no field change and no code change |
+| 2026-12-13 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independently replayed the frozen payload fixture with `iqa-org[ed25519]==1.3.1` (Ed25519); confirmed fixture SHA-256, subject binding, Case D clock boundaries, and signature/lease-mutation controls; agreed Case C with scoped binding; suggested correcting the script label from HMAC to attestation integrity |
 
 ## Verification log
 
@@ -24,6 +25,7 @@
 | 2026-12-01 | Paraphern independent self-test runs reported in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) | PyPI `rttp[ed25519]==1.3.1` 83/83; `@aicent/rttp@1.3.1` CLI 35/35; scope: package self-tests only |
 | 2026-12-10 | frozen payload fixture replay (`sealed-verdict-fixture/verify.py`, `iqa-org[ed25519]==1.3.1`) | subject URI 22/22 match; integrity PASS 22/22 with `check_freshness=False`; replay-window REJECT 22/22 with `check_freshness=True`; sample reason `timestamp skew too large (4903337s > 120s) - replay?` |
 | 2026-12-12 | `iqa-org==1.3.1` fixed-clock boundary check (Python 3.14.2, win32, installed package) | JSON attestation: PASS at `now=ts+1s`, REJECT at `now=ts+121s`; AE-128 frame lease: PASS at `L-1` and `L`, REJECT at `L+1`, archival PASS with `check_lease=False` |
+| 2026-12-13 | Paraphern independent frozen-fixture replay reported in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) | fixture SHA-256 `7c561d29a22bf7b155225e3560de09e7e9898cbec3d019d92ca27fbfdff6631c` matched; subject URI recompute 22/22; integrity PASS 22/22 with `check_freshness=False`; freshness PASS at `now=envelope.ts-120s`, `envelope.ts`, `envelope.ts+120s`; REJECT at `±121s`; signature-zero and lease-mutation controls REJECT 22/22 |
 
 ## Archival note
 
