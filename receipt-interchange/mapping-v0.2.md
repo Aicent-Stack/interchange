@@ -107,7 +107,7 @@ A release transaction by itself cannot authenticate an operator's local pin stor
 
 **Case B — unrelated anchor** (from [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)). Attaching an unrelated release transaction to the same pin must leave the pin-to-anchor binding `unverified`. The signature result and expiry policy are unaffected.
 
-**Case C — anchor present** (proposed by Aicent-com for symmetry; open for comment). With anchor evidence present and a checked inclusion proof whose subject digest matches the pin's `surfaceHash`, report `anchor evidence present · inclusion proof verified · binding verified`. With a matching digest but only an unchecked lookup hint, report `anchor evidence present · inclusion proof not checked · binding unverified`.
+**Case C — anchor present** (proposed by Aicent-com for symmetry; agreed by [Paraphern](https://github.com/Paraphern) with scoped binding in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)). With anchor evidence present and a checked inclusion proof whose subject digest matches the pin's `surfaceHash`, report `anchor evidence present · inclusion proof verified · binding verified`. With a matching digest but only an unchecked lookup hint, report `anchor evidence present · inclusion proof not checked · binding unverified`.
 
 **Case D — JSON attestation integrity and replay window**. With a sealed-verdict record, `check_freshness=False` reports signature/structure/subject integrity. With `check_freshness=True`, the same record PASSES only when `now` is within 120s of `envelope.ts`; otherwise it REJECTs with timestamp skew. This case does not assert a `verdict.lease_until` boundary.
 
@@ -121,6 +121,7 @@ A release transaction by itself cannot authenticate an operator's local pin stor
 |---|---|---|
 | 2026-12-01 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independent self-test results (83/83, 35/35, package self-tests only); `immortal` limited to expiry; anchor evidence as separate optional evidence; lookup hint vs inclusion proof; trusted binding of key to operator; acceptance case proposed |
 | 2026-12-12 | Aicent-com | [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2): wording clarification prompted by roy-tong; separated JSON attestation replay window, AE-128 frame lease, and consumer-layer verdict lease; no field change and no code change |
+| 2026-12-13 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independently replayed the frozen fixture; confirmed Case D replay-window boundaries and subject-binding controls; agreed Case C with `binding verified` scoped to the exact anchored subject and checked inclusion proof; suggested correcting the fixture verifier label from HMAC to attestation integrity |
 | 2026-12-13 | Aicent-com | current package narrative aligned to `iqa-org 1.3.2`; `iqa/attest.py` byte-identical to 1.3.1 and `iqa/envelope.py` docstring-only difference; three-surface semantics unchanged; no field, fixture, or code change |
 
 ---
