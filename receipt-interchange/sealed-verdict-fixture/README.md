@@ -5,7 +5,7 @@ A frozen copy of the payload published at `https://iqa.org/sealed-mcp/` on 2026-
 ## Contents
 
 - `sealed-verdicts.json` — 22 records; each has `verdict`, `subject_uri`, and an Ed25519 attestation envelope. SHA-256: `7c561d29a22bf7b155225e3560de09e7e9898cbec3d019d92ca27fbfdff6631c`.
-- `verify.py` — byte-level replay. Run it with `iqa-org[ed25519]==1.3.1` installed.
+- `verify.py` — byte-level replay. Run it with `iqa-org[ed25519]==1.3.2` installed.
 
 ## Derivation
 
@@ -20,7 +20,9 @@ subj = 'iqa://' + sha256(vb).hexdigest()[:32] + '.forge.iqa'
 
 ## Freshness surfaces
 
-`iqa-org[ed25519]==1.3.1` exposes two different verification surfaces. They must not be conflated:
+`iqa-org[ed25519]==1.3.2` exposes two different verification surfaces. They must not be conflated:
+
+The Python `iqa/attest.py` is byte-identical between 1.3.1 and 1.3.2; the AE-128 surface differs only in the normative reference cited in its module docstring. The behavior below is unchanged from 1.3.1.
 
 - `iqa.attest.verify_attestation(..., check_freshness=False)` verifies the Ed25519 attestation, structural rules and subject binding; it does not evaluate any clock. Expected: **22 PASS**.
 - `iqa.attest.verify_attestation(..., check_freshness=True)` adds the envelope replay-window check `abs(now - envelope.ts) <= MAX_CLOCK_SKEW` (120s). It compares `envelope.ts` with the verifier clock only; it does not parse or evaluate `verdict.lease_until`. At the present wall clock the 22 records REJECT because their envelope timestamps are far outside the 120s replay window.
