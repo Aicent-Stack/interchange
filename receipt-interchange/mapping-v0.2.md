@@ -21,7 +21,7 @@ Two independent runs of the self-tests are now on record:
 
 Scope note (Paraphern, [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)): "These results cover the package self-tests only." The sealed-verdict demo at https://iqa.org/sealed-mcp/ was checked by Aicent-com on 2026-10-26 (page seal `iqa://f124b59fc28315c4da79348b37c28a74.forge.iqa`, organ `forge`, standing RADIANT). That check is a historical statement, not a live claim: the 22 verdicts on the page were checked on 2026-10-14 with `lease until 2026-11-13`.
 
-The frozen fixture uses `iqa.attest.verify_attestation` from `iqa-org[ed25519]==1.3.1`. With `check_freshness=False` it verifies the Ed25519 attestation, structural rules and subject binding. With `check_freshness=True` it adds the 120-second replay-window check `abs(now - envelope.ts) <= MAX_CLOCK_SKEW`; it does **not** evaluate `verdict.lease_until`. The current 22 REJECTs under `check_freshness=True` are timestamp-skew REJECTs, not verified lease-expiry REJECTs. No live-page claim is made here.
+The frozen fixture uses `iqa.attest.verify_attestation` from `iqa-org[ed25519]==1.3.2`. With `check_freshness=False` it verifies the Ed25519 attestation, structural rules and subject binding. With `check_freshness=True` it adds the 120-second replay-window check `abs(now - envelope.ts) <= MAX_CLOCK_SKEW`; it does **not** evaluate `verdict.lease_until`. The current 22 REJECTs under `check_freshness=True` are timestamp-skew REJECTs, not verified lease-expiry REJECTs. No live-page claim is made here. The Python `iqa/attest.py` is byte-identical between 1.3.1 and 1.3.2; the 1.3.1 self-test rows above remain historical records, and the three-surface description below applies unchanged to both versions.
 
 To make the baseline reproducible, Aicent-com published a **fixed payload fixture** in `receipt-interchange/sealed-verdict-fixture/` (the 22 verdict JSONs and their Ed25519 attestation envelopes at the original checked date, with derivation notes for reconstructing the subject URI from each verdict hash). The counterparty runs the offline verify against those bytes rather than the rolling page. A REJECT under `check_freshness=True` is the expected archival result and demonstrates the envelope replay-window discipline. It must not be reported as a `verdict.lease_until` boundary check.
 
@@ -46,7 +46,7 @@ Verifying a pin store under its committed key establishes integrity under that k
 
 **§2b — three freshness surfaces, not one**
 
-`iqa-org[ed25519]==1.3.1` has three distinct surfaces that must not be collapsed:
+`iqa-org[ed25519]==1.3.2` has three distinct surfaces that must not be collapsed:
 
 1. **JSON attestation replay window** — `iqa.attest.verify_attestation(..., check_freshness=True)` checks `abs(now - envelope.ts) <= 120` seconds. It does not parse `verdict.lease_until`.
 2. **AE-128 frame lease** — `iqa.envelope.verify(frame, key, now=..., check_lease=True)` checks the frame's embedded u64 `lease_expiry` with an inclusive boundary; `check_lease=False` is archival mode.
@@ -121,6 +121,7 @@ A release transaction by itself cannot authenticate an operator's local pin stor
 |---|---|---|
 | 2026-12-01 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independent self-test results (83/83, 35/35, package self-tests only); `immortal` limited to expiry; anchor evidence as separate optional evidence; lookup hint vs inclusion proof; trusted binding of key to operator; acceptance case proposed |
 | 2026-12-12 | Aicent-com | [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2): wording clarification prompted by roy-tong; separated JSON attestation replay window, AE-128 frame lease, and consumer-layer verdict lease; no field change and no code change |
+| 2026-12-13 | Aicent-com | current package narrative aligned to `iqa-org 1.3.2`; `iqa/attest.py` byte-identical to 1.3.1 and `iqa/envelope.py` docstring-only difference; three-surface semantics unchanged; no field, fixture, or code change |
 
 ---
-*v0.2 · wording clarification 2026-12-12 · canonical home: Aicent-Stack/interchange · receipt-interchange/ · co-drafting thread: [uber/ADR#163](https://github.com/uber/ADR/issues/163) · issue: [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) · RTTP (Resonant Time Transfer Protocol) & IQA (Identity Quality Assurance) sides · canonical forms `rttp://` and `iqa://`*
+*v0.2 · wording clarification 2026-12-12 · package narrative 1.3.2 aligned 2026-12-13 · canonical home: Aicent-Stack/interchange · receipt-interchange/ · co-drafting thread: [uber/ADR#163](https://github.com/uber/ADR/issues/163) · issue: [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) · RTTP (Resonant Time Transfer Protocol) & IQA (Identity Quality Assurance) sides · canonical forms `rttp://` and `iqa://`*
