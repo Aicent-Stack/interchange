@@ -2,7 +2,7 @@
 
 Canonical home of the mapping begun in [uber/ADR#163](https://github.com/uber/ADR/issues/163); see [`PROVENANCE.md`](PROVENANCE.md) for the comment timeline. Discussion may continue in-thread or here; this file is the authoritative version.
 
-This revision incorporates the feedback in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) (Paraphern, 2026-12-01) and a wording clarification prompted by [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2) (roy-tong, 2026-12-11). The clarification changes no field definition and no code; it separates three freshness surfaces that had been described too broadly.
+This revision incorporates the feedback in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) ([Paraphern](https://github.com/Paraphern), 2026-12-01) and a wording clarification prompted by [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2) ([roy-tong](https://github.com/roy-tong), 2026-12-11). The clarification changes no field definition and no code; it separates three freshness surfaces that had been described too broadly.
 
 Reference discipline: throughout this document, PIN-SPEC §3.1/§3.2 refers to the **reviewed revision** pinned at commit [`8a110ab9004b14e31693c201740cae0477aefbf8`](https://github.com/Paraphern/rugsnare/blob/8a110ab9004b14e31693c201740cae0477aefbf8/docs/PIN-SPEC.md), not a moving `main` link. That revision describes itself as a public draft; "reviewed revision" is a pin, not a claim of finality. If the counterparty publishes a new revision, this reference is updated append-only and recorded in PROVENANCE — never silently swapped, in keeping with the policy-change rule in §3.
 
@@ -16,10 +16,10 @@ Two independent runs of the self-tests are now on record:
 |---|---|---|---|
 | 2026-10-26 | Aicent-com | `pip install "rttp[ed25519]==1.3.1" && python -m rttp.selftest` (clean target dir, Python 3.14.2, win32) | [PASS] 83/83 |
 | 2026-10-26 | Aicent-com | `npx -y @aicent/rttp@1.3.1` (node, independent implementation) | [PASS] 35/35 |
-| 2026-12-01 | Paraphern, reported independently in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) | `python -m rttp.selftest` with `rttp[ed25519]==1.3.1` | [PASS] 83/83 |
-| 2026-12-01 | Paraphern, reported independently in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) | `@aicent/rttp@1.3.1` CLI | [PASS] 35/35 |
+| 2026-12-01 | [Paraphern](https://github.com/Paraphern), reported independently in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) | `python -m rttp.selftest` with `rttp[ed25519]==1.3.1` | [PASS] 83/83 |
+| 2026-12-01 | [Paraphern](https://github.com/Paraphern), reported independently in [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1) | `@aicent/rttp@1.3.1` CLI | [PASS] 35/35 |
 
-Scope note (Paraphern, [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)): "These results cover the package self-tests only." The sealed-verdict demo at https://iqa.org/sealed-mcp/ was checked by Aicent-com on 2026-10-26 (page seal `iqa://f124b59fc28315c4da79348b37c28a74.forge.iqa`, organ `forge`, standing RADIANT). That check is a historical statement, not a live claim: the 22 verdicts on the page were checked on 2026-10-14 with `lease until 2026-11-13`.
+Scope note ([Paraphern](https://github.com/Paraphern), [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)): "These results cover the package self-tests only." The sealed-verdict demo at https://iqa.org/sealed-mcp/ was checked by Aicent-com on 2026-10-26 (page seal `iqa://f124b59fc28315c4da79348b37c28a74.forge.iqa`, organ `forge`, standing RADIANT). That check is a historical statement, not a live claim: the 22 verdicts on the page were checked on 2026-10-14 with `lease until 2026-11-13`.
 
 The frozen fixture uses `iqa.attest.verify_attestation` from `iqa-org[ed25519]==1.3.2`. With `check_freshness=False` it verifies the Ed25519 attestation, structural rules and subject binding. With `check_freshness=True` it adds the 120-second replay-window check `abs(now - envelope.ts) <= MAX_CLOCK_SKEW`; it does **not** evaluate `verdict.lease_until`. The current 22 REJECTs under `check_freshness=True` are timestamp-skew REJECTs, not verified lease-expiry REJECTs. No live-page claim is made here. The Python `iqa/attest.py` is byte-identical between 1.3.1 and 1.3.2; the 1.3.1 self-test rows above remain historical records, and the three-surface description below applies unchanged to both versions.
 
@@ -87,7 +87,7 @@ An auditor holding both artifacts walks, offline:
 
 …without contacting either issuer, and without trusting either publisher's repo. Stated honestly: the chain proves **continuity of evidence**, not safety. The judgment stays where you put it — with the human approval step.
 
-A release transaction by itself cannot authenticate an operator's local pin store (Paraphern, [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)). The chain therefore rests on two independently verified links: (a) the pin store verifies under a key with a trusted binding to the operator (§2a), and (b) where anchor evidence is present, the inclusion proof has been checked (§3). Neither is implied by the other, and neither is implied by a signature result alone.
+A release transaction by itself cannot authenticate an operator's local pin store ([Paraphern](https://github.com/Paraphern), [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1)). The chain therefore rests on two independently verified links: (a) the pin store verifies under a key with a trusted binding to the operator (§2a), and (b) where anchor evidence is present, the inclusion proof has been checked (§3). Neither is implied by the other, and neither is implied by a signature result alone.
 
 ### 6. Working plan
 
@@ -119,9 +119,9 @@ A release transaction by itself cannot authenticate an operator's local pin stor
 
 | date | author | event |
 |---|---|---|
-| 2026-12-01 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independent self-test results (83/83, 35/35, package self-tests only); `immortal` limited to expiry; anchor evidence as separate optional evidence; lookup hint vs inclusion proof; trusted binding of key to operator; acceptance case proposed |
-| 2026-12-12 | Aicent-com | [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2): wording clarification prompted by roy-tong; separated JSON attestation replay window, AE-128 frame lease, and consumer-layer verdict lease; no field change and no code change |
-| 2026-12-13 | Paraphern | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1#issuecomment-7668715986): independently replayed the frozen fixture; confirmed Case D replay-window boundaries and subject-binding controls; agreed Case C with `binding verified` scoped to the exact anchored subject and checked inclusion proof; suggested correcting the fixture verifier label from HMAC to attestation integrity |
+| 2026-12-01 | [Paraphern](https://github.com/Paraphern) | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1): independent self-test results (83/83, 35/35, package self-tests only); `immortal` limited to expiry; anchor evidence as separate optional evidence; lookup hint vs inclusion proof; trusted binding of key to operator; acceptance case proposed |
+| 2026-12-12 | Aicent-com | [Aicent-Stack/interchange#2](https://github.com/Aicent-Stack/interchange/issues/2): wording clarification prompted by [roy-tong](https://github.com/roy-tong); separated JSON attestation replay window, AE-128 frame lease, and consumer-layer verdict lease; no field change and no code change |
+| 2026-12-13 | [Paraphern](https://github.com/Paraphern) | [Aicent-Stack/interchange#1](https://github.com/Aicent-Stack/interchange/issues/1#issuecomment-7668715986): independently replayed the frozen fixture; confirmed Case D replay-window boundaries and subject-binding controls; agreed Case C with `binding verified` scoped to the exact anchored subject and checked inclusion proof; suggested correcting the fixture verifier label from HMAC to attestation integrity |
 | 2026-12-13 | Aicent-com | current package narrative aligned to `iqa-org 1.3.2`; `iqa/attest.py` byte-identical to 1.3.1 and `iqa/envelope.py` docstring-only difference; three-surface semantics unchanged; no field, fixture, or code change |
 
 ---
