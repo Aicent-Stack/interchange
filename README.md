@@ -2,7 +2,7 @@
 
 Umbrella repository for multi-party interchange work: field mappings, common formats, and cross-scheme compatibility documents, co-drafted with external implementers.
 
-The subject matter sits on top of the dual-pillar line — derived intent addressing (`rttp://`) and offline attestation (`iqa://`) — as specified in the combined Individual Submission Internet-Draft [`draft-li-rttp-iqa-addressing`](https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/) (revision -03, 44 pp., 2026-11-21). Interchange documents bind **artifacts and their byte formats**, not implementations and not projects.
+The subject matter sits on top of the dual-pillar line — derived intent addressing (`rttp://`) and offline attestation (`iqa://`) — as specified in the combined Individual Submission Internet-Draft [`draft-li-rttp-iqa-addressing`](https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/) (revision -04, 54 pp., 2026-12-20; TXT sha256 `c2df169d67bf7a0688c5fbd1a2fac852511639f33d2e52b3863536792d678992`). Revision -03 (44 pp., 2026-11-21) remains a submitted historical snapshot. Interchange documents bind **artifacts and their byte formats**, not implementations and not projects.
 
 ## Principles
 
