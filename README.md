@@ -4,6 +4,14 @@ Umbrella repository for multi-party interchange work: field mappings, common for
 
 The subject matter sits on top of the dual-pillar line — derived intent addressing (`rttp://`) and offline attestation (`iqa://`) — as specified in the combined Individual Submission Internet-Draft [`draft-li-rttp-iqa-addressing`](https://datatracker.ietf.org/doc/draft-li-rttp-iqa-addressing/) (revision -04, 54 pp., 2026-12-20; TXT sha256 `c2df169d67bf7a0688c5fbd1a2fac852511639f33d2e52b3863536792d678992`). Revision -03 (44 pp., 2026-11-21) remains a submitted historical snapshot. Interchange documents bind **artifacts and their byte formats**, not implementations and not projects.
 
+The 1.4.0 release line publishes `rttp` and `iqa-org` across PyPI, npm and crates.io
+(three registries × two packages, six byte-verified artifacts), with the scheme-text
+reading and vector references aligned to revision -04 and no wire or vector byte change.
+Source trees are archived at
+[`Aicent-Stack/rttp/URI/V1.4.0`](https://github.com/Aicent-Stack/rttp/tree/main/URI/V1.4.0)
+and [`Aicent-Stack/iqa-org/URI/V1.4.0`](https://github.com/Aicent-Stack/iqa-org/tree/main/URI/V1.4.0);
+the signed bytes are at [iqa.org/downloads/#packages](https://iqa.org/downloads/#packages).
+
 ## Principles
 
 - **No party's brand in any name.** The repository and every folder are named after the shared subject, never after either side's product or organization.
