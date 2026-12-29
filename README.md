@@ -18,6 +18,7 @@ the signed bytes are at [iqa.org/downloads/#packages](https://iqa.org/downloads/
 - **One folder per collaboration.** A new counterpart or a new topic gets a new folder, not a new repository.
 - **Co-drafting implies no joint ownership.** Each side retains sole authority over its own specification; interchange documents bind artifacts, not projects.
 - **Everything verifiable.** Stabilized documents are sealed per the IQA release discipline (dual address `rttp://...` / `iqa://...`) and recorded in the release-attestations bundles.
+- **Technical neutrality.** Credit follows verifiable artifacts and recorded maintenance contributions by pinned digests and offline replay, including defect findings; it is not extended to coordinated attribution campaigns, private vocabularies, or reciprocity demands.
 
 ## How a collaboration works
 
